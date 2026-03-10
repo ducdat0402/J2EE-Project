@@ -1,0 +1,6 @@
+CREATE TABLE categories (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    icon VARCHAR(10),
+    slug VARCHAR(50) UNIQUE NOT NULL
+);

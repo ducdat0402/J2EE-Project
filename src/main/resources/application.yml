@@ -1,0 +1,26 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:mysql://localhost:3306/prediction_market?useSSL=false&serverTimezone=UTC&createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true
+    # Override with your MySQL user/password via .env or env vars
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  jwt:
+    secret: your-256-bit-secret-key-here-make-it-long-enough-for-hs256
+    expiration: 86400000  # 24 hours in ms
+  cors:
+    allowed-origins: http://localhost:3000
+
+server:
+  port: 8082   # đổi số này nếu muốn chạy port khác (vd: 9090, 3000)

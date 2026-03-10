@@ -1,0 +1,10 @@
+CREATE TABLE transactions (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    type ENUM('BET','PAYOUT','BONUS','REFUND') NOT NULL,
+    amount DECIMAL(15,2) NOT NULL,
+    ref_id BIGINT,
+    note VARCHAR(255),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
